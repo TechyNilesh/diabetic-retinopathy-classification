@@ -41,15 +41,34 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv sync
 ```
 
-## Step 1: Download Dataset
+## Step 1: Kaggle API Setup & Download Dataset
 
-Place your Kaggle credentials in `src/kaggle.json` (or `~/.kaggle/kaggle.json`), then:
+This project uses the [IDRiD dataset](https://www.kaggle.com/datasets/mariaherrerot/idrid-dataset) from Kaggle. You need a Kaggle API token to download it.
+
+### Setting up Kaggle API credentials
+
+1. **Create a Kaggle account** at [kaggle.com](https://www.kaggle.com/) (if you don't have one)
+2. Go to your **Account Settings**: click your profile icon (top-right) → **Settings**
+3. Scroll to the **API** section and click **"Create New Token"**
+4. This downloads a `kaggle.json` file containing your credentials:
+   ```json
+   {"username": "your_username", "key": "your_api_key"}
+   ```
+5. Place the file in **one** of these locations:
+   - `src/kaggle.json` (project-level, recommended)
+   - `~/.kaggle/kaggle.json` (global)
+6. Set correct permissions (Linux/macOS):
+   ```bash
+   chmod 600 src/kaggle.json
+   ```
+
+### Download the dataset
 
 ```bash
 uv run src/download_dataset.py
 ```
 
-This downloads the IDRiD dataset directly into `src/IDRiD/`.
+This downloads and extracts the IDRiD dataset into `src/IDRiD/`.
 
 ## Step 2: Train All Models
 
@@ -122,8 +141,7 @@ Edit the `TrainConfig` in any training script to adjust:
 ## Cross-Platform
 
 Runs on any system with Python 3.8+:
+
 - **Linux/Windows**: Uses CUDA GPU automatically if available
 - **macOS (Apple Silicon)**: Uses MPS acceleration
-- **CPU fallback**: Works without GPU ![
-    
-](https://file%2B.vscode-resource.vscode-cdn.net/Users/nileshverma/Documents/GitHub/Book%20Chapter/src/outputs/comparison_chart.png?version%3D1770755714595)(slower)
+- **CPU fallback**: Works without GPU (slower)

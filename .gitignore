@@ -1,0 +1,38 @@
+# Ignore the paper folder
+paper/
+
+# Claude
+claude.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+.uv-cache/
+
+# Dataset and outputs (large files)
+src/IDRiD/
+src/outputs/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Logs
+*.log
+
+# Lock files
+uv.lock
+
+# Credentials
+src/kaggle.json
+
+# Claude
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
